@@ -1,0 +1,262 @@
+/* Modern Color Palette */
+:root {
+  --primary: #4361ee;
+  --secondary: #3f37c9;
+  --accent: #4895ef;
+  --danger: #f72585;
+  --light: #f8f9fa;
+  --dark: #212529;
+  --success: #4cc9f0;
+  --gray: #adb5bd;
+}
+
+/* Base Styles with Smooth Transitions */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem;
+  color: var(--dark);
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: white;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  text-align: center;
+  color: var(--primary);
+  margin-bottom: 2rem;
+  font-weight: 700;
+  font-size: 2.2rem;
+  background: linear-gradient(to right, #4361ee, #3a0ca3);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Enhanced Goal Form */
+.goal-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 2.5rem;
+}
+
+.goal-form input {
+  flex: 1;
+  padding: 14px 18px;
+  border: 2px solid #e9ecef;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.goal-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(72, 149, 239, 0.2);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.goal-form button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0 1.8rem;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(67, 97, 238, 0.2);
+}
+
+.goal-form button:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(67, 97, 238, 0.25);
+}
+
+.goal-form button:active {
+  transform: translateY(0);
+}
+
+/* Animated Goal List */
+.goal-list {
+  margin-top: 1.5rem;
+}
+
+.no-goals {
+  text-align: center;
+  color: var(--gray);
+  font-style: italic;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.goal-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.goal-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  margin-bottom: 12px;
+  background: white;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid transparent;
+  animation: slideIn 0.4s ease-out forwards;
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+@keyframes slideIn {
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.goal-list li:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+  border-left-color: var(--accent);
+}
+
+.goal-list li.completed {
+  background: #f8f9fa;
+}
+
+.goal-list li.completed span {
+  text-decoration: line-through;
+  color: var(--gray);
+  position: relative;
+}
+
+.goal-list li.completed span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--success);
+  animation: strikeThrough 0.3s ease-out forwards;
+}
+
+@keyframes strikeThrough {
+  to { width: 100%; }
+}
+
+.goal-list li span {
+  cursor: pointer;
+  flex: 1;
+  padding-right: 10px;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.goal-list li button {
+  background: var(--danger);
+  color: white;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+}
+
+.goal-list li button:hover {
+  opacity: 1;
+  transform: scale(1.1);
+  box-shadow: 0 0 0 4px rgba(247, 37, 133, 0.2);
+}
+
+/* Premium Quote Card */
+.quote {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  background: white;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+  border-top: 4px solid var(--accent);
+  transform: perspective(500px) rotateX(0deg);
+  transition: transform 0.6s ease, box-shadow 0.3s ease;
+}
+
+.quote:hover {
+  transform: perspective(500px) rotateX(5deg);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.quote blockquote {
+  margin: 0;
+  font-style: italic;
+  color: var(--dark);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  position: relative;
+}
+
+.quote blockquote::before,
+.quote blockquote::after {
+  content: '"';
+  color: var(--accent);
+  font-size: 1.5rem;
+  opacity: 0.5;
+}
+
+.quote cite {
+  display: block;
+  margin-top: 1rem;
+  color: var(--gray);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 3px solid rgba(67, 97, 238, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--primary);
+  animation: spin 1s ease-in-out infinite;
+  margin-right: 8px;
+}
